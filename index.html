@@ -104,6 +104,7 @@ nav button{flex:none;text-align:left;color:var(--fg);padding:16px 20px;font-size
 .mc{padding-bottom:0}
 .ord,.ord.show{display:flex;position:static;border-left:1px solid var(--line);padding-top:0}
 .oh{display:none}.bar{display:none!important}}
+#gate{position:fixed;inset:0;z-index:99999;background:#00acc1;display:flex;align-items:center;justify-content:center;padding:24px}.ok #gate{display:none}#gate div{background:#fff;color:#222;border-radius:16px;padding:28px;max-width:320px;text-align:center}#gate button{background:#00acc1;color:#fff;border:0;border-radius:10px;padding:12px 18px;font-weight:700;font-size:15px}#gm{color:#c92a2a;font-size:13px}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <style>#gc{overflow-x:auto}#gc svg{display:block}#gm{margin:0 0 8px}
@@ -117,10 +118,14 @@ nav button{flex:none;text-align:left;color:var(--fg);padding:16px 20px;font-size
 .kb{display:flex;gap:6px;margin:14px 0 4px}.kb .kn{flex:1;min-width:0;font-weight:700;color:var(--red)}.kb button:disabled{opacity:.35}
 .mpt{color:var(--muted);font-size:14px;white-space:nowrap}
 .cu #wt{flex:none;width:40px;padding:0;align-self:stretch;display:flex;align-items:center;justify-content:center}.cu input{min-width:0}
+.pt{background:none;color:var(--red);padding:0;border-radius:0;font-size:14px}
 @keyframes ambang{50%{transform:translateY(-6px)}}@media(prefers-reduced-motion:reduce){#hm img{animation:none}}
 </style>
 </head>
 <body>
+<div id="gate"><div><h2>Kasir RM Surya Kencana</h2><p>Masuk untuk membuka aplikasi.</p><button id="gb">Masuk dengan Google</button><p id="gm" role="alert"></p></div></div>
+<script>try{if(localStorage.getItem("sk_ok"))document.documentElement.classList.add("ok")}catch(e){}
+document.getElementById("gb").onclick=function(){var b=document.getElementById("fbin");if(b.onclick)b.onclick();else document.getElementById("gm").textContent="Belum siap. Pastikan internet aktif, lalu coba lagi."}</script>
 <div class="top"><button class="ib" id="hb" aria-label="Menu">☰</button><div class="tt"><div class="l1"><span id="vt">Kasir</span><div class="st off" id="fbd" title="Status sinkronisasi"><i></i><em>Offline</em></div></div><small>RM &amp; Pemancingan Surya Kencana</small></div><button class="ib" id="tsb"><span class="tc" id="tc" style="display:none">0</span>TERSIMPAN</button></div>
 
 <div class="view on" id="v0">
@@ -233,7 +238,7 @@ function rmb(){var h="",k=mk(),m=mem();
  var ic=document.querySelector("#wt circle");if(ic)ic.setAttribute("fill",m||k.length>=9?"#00acc1":"#adb5bd");
  if(!$("wa").value.trim())h="";
  else if(k.length<9)h="No. WhatsApp belum lengkap.";
- else if(m)h="⭐ Member <b>"+esc(m.n||"-")+"</b> · <b>"+m.p+" poin</b> (≈ "+rp(m.p*loy.v)+")";
+ else if(m)h=esc(m.n||"Member")+' · <span class="pt">'+m.p+' poin</span>';
  else h="Pelanggan baru · jadi member otomatis setelah transaksi selesai.";
  if(m){var n=nx(m);if(n&&dl(n.d)<=30)h+="<br>⚠️ "+n.p+" poin hangus "+fd(n.d)}
  var q=$("nama").value.trim().toLowerCase(),dg=wn($("wa").value),sg="";
@@ -280,7 +285,7 @@ function rcp(){var K=Object.keys(cart),n=$("nama").value.trim(),mj=$("meja").val
  return h+'</div>'+L+'<div class="kv"><span>Jumlah porsi</span><span>'+(Math.round(q*100)/100)+'</span></div></div>'}
 function rc(){var h='<h2 style="margin-top:0">Pembayaran</h2>'+(curOpen!=null?'<p style="color:var(--muted);margin:0">Melanjutkan pesanan terbuka</p>':'')+(revOf?'<p style="color:var(--muted);margin:0">Revisi dari transaksi #'+revOf.no+' ('+revOf.d+')</p>':'');
  var sb=tot(),r=rd(),t=sb-r.d,m=mem();h+=rcp();
- if(m){var can=Math.min(m.p,Math.floor(sb/loy.v));h+='<div class="card" style="margin-top:4px"><div class="kv"><span>⭐ '+esc(m.n||"Member")+'</span><span class="pt">'+m.p+' poin</span></div>'+(can>=loy.m?'<button class="'+(usePts?'on':'s')+'" data-u="1" style="width:100%;margin-top:6px">'+(usePts?'✓ Pakai '+r.p+' poin (−'+rp(r.d)+')':'Tukar '+can+' poin (−'+rp(can*loy.v)+')')+'</button>':'<small style="color:var(--muted)">Minimal tukar '+loy.m+' poin.</small>')+'<small id="ep" style="display:block;color:var(--muted);margin-top:6px">'+epx()+'</small></div>'}
+ if(m){var can=Math.min(m.p,Math.floor(sb/loy.v));h+='<div class="card" style="margin-top:4px"><div class="kv"><span>'+esc(m.n||"Member")+'</span><span class="pt">'+m.p+' poin</span></div>'+(can>=loy.m?'<button class="'+(usePts?'on':'s')+'" data-u="1" style="width:100%;margin-top:6px">'+(usePts?'✓ Pakai '+r.p+' poin (−'+rp(r.d)+')':'Tukar '+can+' poin (−'+rp(can*loy.v)+')')+'</button>':'<small style="color:var(--muted)">Minimal tukar '+loy.m+' poin.</small>')+'<small id="ep" style="display:block;color:var(--muted);margin-top:6px">'+epx()+'</small></div>'}
  else h+='<small id="ep" style="display:block;color:var(--muted)">'+epx()+'</small>';
  if(r.d)h+='<div class="kv"><span>Subtotal</span><span>'+rp(sb)+'</span></div><div class="kv"><span>Diskon poin ('+r.p+')</span><span>−'+rp(r.d)+'</span></div>';
  h+='<div class="tot"><span>Total</span><span>'+rp(t)+'</span></div><div class="row">';
@@ -611,7 +616,7 @@ function watchCfg(n){let first=true;
 function start(){stop();needUnion=!LS.getItem("sk_fbinit")||!!LS.getItem("sk_fbdirty");doneN=0;errMsg="";
  Object.keys(COLS).forEach(watchCol);Object.keys(CFGS).forEach(watchCfg);status()}
 function stop(){unsubs.forEach(u=>{try{u()}catch(e){}});unsubs=[];Object.keys(rdy).forEach(k=>delete rdy[k]);["sales","open","cust","cfg"].forEach(k=>syn[k]={})}
-function msg(t){const m=$("fbm");if(m)m.textContent=t||""}
+function msg(t){const m=$("fbm");if(m)m.textContent=t||"";$("gm").textContent=t||""}
 async function boot(){
  if(location.protocol==="file:"){setSt("Buka aplikasi lewat alamat web (https) agar bisa sinkron online. Sekarang memakai data di perangkat ini saja.",false);const b=$("fbin");if(b)b.style.display="none";return}
  for(const v of VERS){try{const B="https://www.gstatic.com/firebasejs/"+v+"/";[A,U,F]=await Promise.all([import(B+"firebase-app.js"),import(B+"firebase-auth.js"),import(B+"firebase-firestore.js")]);break}catch(e){A=null}}
@@ -626,7 +631,7 @@ async function boot(){
    else if(c!=="auth/popup-closed-by-user"&&c!=="auth/cancelled-popup-request")msg("Gagal masuk ("+c+").")}};
  $("fbout").onclick=()=>{U.signOut(auth)};
  W.addEventListener("online",()=>{online=true;status()});W.addEventListener("offline",()=>{online=false;status()});
- U.onAuthStateChanged(auth,u=>{user=u;$("fbin").style.display=u?"none":"";$("fbout").style.display=u?"":"none";if(u)start();else{stop();errMsg="";status()}});
+ U.onAuthStateChanged(auth,u=>{if(u&&(u.email||"").toLowerCase()!=="rmsuryakencana@gmail.com"){msg("Akun "+u.email+" tidak diizinkan.");U.signOut(auth);return}if(u){LS.setItem("sk_ok","1");msg("")}else LS.removeItem("sk_ok");document.documentElement.classList.toggle("ok",!!u);user=u;$("fbin").style.display=u?"none":"";$("fbout").style.display=u?"":"none";if(u)start();else{stop();errMsg="";status()}});
  status()}
 boot();
 </script>
