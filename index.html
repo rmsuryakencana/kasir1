@@ -131,6 +131,12 @@ nav button{flex:none;text-align:left;color:var(--fg);padding:16px 20px;font-size
 #ml div:has(>.su)>input:nth-child(2){flex:0 0 68px!important;width:68px!important;min-width:0!important;font-size:12px!important;padding:2px!important}
 #ml div:has(>.su)>.su{width:60px!important;font-size:12px!important;padding:2px 0!important}
 #ml div:has(>.su)>button{min-width:26px!important;padding:2px!important}
+.sheet{background:rgba(0,30,40,.28)!important}
+@supports (backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px)){
+.sheet .sp,.sheet .pop{background:color-mix(in srgb,var(--bg) 62%,transparent)!important;-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);border:1px solid rgba(255,255,255,.45);box-shadow:0 12px 40px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.5)}
+.sheet .card,.sheet button.s,.sheet input{background-color:color-mix(in srgb,var(--card) 60%,transparent);border-color:rgba(255,255,255,.5)}
+}
+#cartl .cr{touch-action:pan-y;user-select:none;-webkit-user-select:none}#urung{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(90px + env(safe-area-inset-bottom,0px));z-index:60;max-width:90%;background:#222;color:#fff;border:0;border-radius:20px;padding:10px 16px;font-size:13px}
 @keyframes ambang{50%{transform:translateY(-6px)}}@media(prefers-reduced-motion:reduce){#hm img{animation:none}}
 </style>
 </head>
@@ -579,6 +585,14 @@ document.addEventListener("focusin",function(e){var t=e.target;if(t&&t.closest&&
 function nom(t){var b=(Math.floor(t/50000)+1)*50000,o="";for(var i=0;i<2;i++)o+='<button class="s" data-q="'+(b+i*50000)+'">'+fs(b+i*50000)+'</button>';return o}
 function qtu(){var c=cart[qk];if(c&&$("qt"))$("qt").textContent=rp(Math.max(0,+$("qprice").value||0)*Math.max(0,+$("qi").value||0))}
 $("qp").oninput=qtu;
+(function(){var L=$("cartl"),r=null,x0,y0,dx,geser=0;
+function batal(){if(r){r.style.transform="";r.style.background="";r=null}}
+function urung(k,v){var o=$("urung");if(o)o.remove();o=document.createElement("button");o.id="urung";o.textContent=v.n+" dihapus · URUNGKAN";o.onclick=function(){cart[k]=v;o.remove();rl();bar()};document.body.appendChild(o);setTimeout(function(){o.remove()},4000)}
+L.addEventListener("pointerdown",function(e){geser=0;r=e.target.closest(".cr");x0=e.clientX;y0=e.clientY;dx=0});
+L.addEventListener("pointermove",function(e){if(!r)return;dx=e.clientX-x0;if(!geser){if(Math.abs(e.clientY-y0)>12&&Math.abs(e.clientY-y0)>Math.abs(dx))return batal();if(dx>-12)return;geser=1;try{r.setPointerCapture(e.pointerId)}catch(_){}}r.style.transform="translateX("+Math.min(0,dx)+"px)";r.style.background=dx<-90?"rgba(201,42,42,.25)":"rgba(201,42,42,.08)"});
+L.addEventListener("pointerup",function(){if(!r)return;if(geser&&dx<-90){var k=r.dataset.k,v=cart[k];r=null;if(v){delete cart[k];rl();bar();urung(k,v)}}else batal()});
+L.addEventListener("pointercancel",batal);
+L.addEventListener("click",function(e){if(geser){geser=0;e.stopImmediatePropagation()}},true)})();
 $("cartl").onclick=function(e){var r=e.target.closest(".cr");if(!r)return;qk=r.dataset.k;var c=cart[qk];if(!c)return;
  $("qp").innerHTML='<h2 style="margin-top:0">'+esc(c.n)+'</h2><label class="lb">Harga satuan (Rp)</label><input id="qprice" type="number" inputmode="numeric" min="0" value="'+c.p+'"><div class="qc" style="margin:14px 0;justify-content:center"><button class="s" id="qm">−</button><input type="number" step="any" min="0" id="qi" value="'+c.q+'" style="width:100px;font-size:20px;text-align:center"><button class="s" id="qa">+</button></div><input id="qnote" placeholder="Catatan, mis. tidak pedas" maxlength="80" value="'+esc(c.note||"")+'" style="margin-bottom:10px"><div class="kv" style="font-size:18px"><span>Subtotal</span><b id="qt">'+rp(c.p*c.q)+'</b></div><div class="err" id="qe"></div><div class="row stk"><button class="cl" id="qd">Hapus</button><button id="qs" style="background:var(--ok)">Simpan</button></div><button class="s" id="qx" style="width:100%;margin-top:8px">Batal</button>';
  $("qw").classList.add("on");kbFit();
