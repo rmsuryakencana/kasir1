@@ -137,6 +137,8 @@ nav button{flex:none;text-align:left;color:var(--fg);padding:16px 20px;font-size
 .sheet .card,.sheet button.s,.sheet input{background-color:color-mix(in srgb,var(--card) 60%,transparent);border-color:rgba(255,255,255,.5)}
 }
 #cartl .cr{touch-action:pan-y;user-select:none;-webkit-user-select:none}#urung{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(90px + env(safe-area-inset-bottom,0px));z-index:60;max-width:90%;background:#222;color:#fff;border:0;border-radius:20px;padding:10px 16px;font-size:13px}
+.sheet .stk{position:static!important;background:transparent!important;box-shadow:none!important;border:0!important;margin:12px 0 0!important;padding:0!important}
+#opw .sp{position:absolute!important;left:50%!important;top:50%!important;right:auto!important;bottom:auto!important;transform:translate(-50%,-50%)!important;width:min(460px,92%)!important;height:auto!important;max-height:85%!important;overflow:auto;border-radius:16px!important;margin:0!important}
 @keyframes ambang{50%{transform:translateY(-6px)}}@media(prefers-reduced-motion:reduce){#hm img{animation:none}}
 </style>
 </head>
@@ -292,7 +294,7 @@ function openPick(){
 $("mb").onclick=function(e){var b=e.target.closest("button");if(!b)return;if(b.dataset.sg)pickM(b.dataset.sg);else if(b.dataset.pk)openPick()};
 $("nama").oninput=rmb;
 $("wa").oninput=function(){usePts=false;rmb()};
-function epx(){return mk().length>=9?"+"+Math.floor(net()/loy.u)+" poin akan didapat dari transaksi ini":"Isi No. WhatsApp untuk mendapat poin"}
+function epx(){return mk().length>=9?"+"+Math.floor(net()/loy.u)+" poin akan didapat dari transaksi ini":""}
 function lo(s,r){var k=wn(s.wa);if(k.length<9)return;var baru=!cust[k],m=cust[k]||(cust[k]={n:"",p:0,t:0,v:0,l:[]});ens(m);dasar(m,s.id-1);if(baru)m.b.lt=s.d;ex(m);
  if(s.nama&&!m.n)m.n=s.nama;var e=Math.floor(s.total/loy.u);m.p=m.p-r.p+e;m.lt=today();m.t+=s.total;m.v++;s.pe=e;s.pu=r.p;s.pb=m.p;if(m.p>0&&loy.x>0)s.px=am(today(),loy.x);sv("sk_cust",cust)}
 // kasir
@@ -586,11 +588,12 @@ function nom(t){var b=(Math.floor(t/50000)+1)*50000,o="";for(var i=0;i<2;i++)o+=
 function qtu(){var c=cart[qk];if(c&&$("qt"))$("qt").textContent=rp(Math.max(0,+$("qprice").value||0)*Math.max(0,+$("qi").value||0))}
 $("qp").oninput=qtu;
 (function(){var L=$("cartl"),r=null,x0,y0,dx,geser=0;
+function batas(){return Math.max(160,r.offsetWidth*.55)}
 function batal(){if(r){r.style.transform="";r.style.background="";r=null}}
 function urung(k,v){var o=$("urung");if(o)o.remove();o=document.createElement("button");o.id="urung";o.textContent=v.n+" dihapus · URUNGKAN";o.onclick=function(){cart[k]=v;o.remove();rl();bar()};document.body.appendChild(o);setTimeout(function(){o.remove()},4000)}
 L.addEventListener("pointerdown",function(e){geser=0;r=e.target.closest(".cr");x0=e.clientX;y0=e.clientY;dx=0});
-L.addEventListener("pointermove",function(e){if(!r)return;dx=e.clientX-x0;if(!geser){if(Math.abs(e.clientY-y0)>12&&Math.abs(e.clientY-y0)>Math.abs(dx))return batal();if(dx>-12)return;geser=1;try{r.setPointerCapture(e.pointerId)}catch(_){}}r.style.transform="translateX("+Math.min(0,dx)+"px)";r.style.background=dx<-90?"rgba(201,42,42,.25)":"rgba(201,42,42,.08)"});
-L.addEventListener("pointerup",function(){if(!r)return;if(geser&&dx<-90){var k=r.dataset.k,v=cart[k];r=null;if(v){delete cart[k];rl();bar();urung(k,v)}}else batal()});
+L.addEventListener("pointermove",function(e){if(!r)return;dx=e.clientX-x0;if(!geser){if(Math.abs(e.clientY-y0)>12&&Math.abs(e.clientY-y0)>Math.abs(dx))return batal();if(dx>-12)return;geser=1;try{r.setPointerCapture(e.pointerId)}catch(_){}}r.style.transform="translateX("+Math.min(0,dx)+"px)";r.style.background=dx<-batas()?"rgba(201,42,42,.25)":"rgba(201,42,42,.08)"});
+L.addEventListener("pointerup",function(){if(!r)return;if(geser&&dx<-batas()){var k=r.dataset.k,v=cart[k];r=null;if(v){delete cart[k];rl();bar();urung(k,v)}}else batal()});
 L.addEventListener("pointercancel",batal);
 L.addEventListener("click",function(e){if(geser){geser=0;e.stopImmediatePropagation()}},true)})();
 $("cartl").onclick=function(e){var r=e.target.closest(".cr");if(!r)return;qk=r.dataset.k;var c=cart[qk];if(!c)return;
