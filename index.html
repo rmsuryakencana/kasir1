@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>Kasir RM Surya Kencana</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&display=swap">
 <script>var fontStruk=false;function muatFont(){if(document.fonts)document.fonts.load('700 32px "Dancing Script"').then(function(f){fontStruk=f.length>0},function(){})}</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" onload="muatFont()">
 <meta name="claude:search" content="Aplikasi kasir sederhana untuk rumah makan dan pemancingan Surya Kencana. Pilih menu, nomor meja (angka atau huruf), batalkan atau revisi transaksi, sinkron online antar perangkat, bayar tunai, QRIS, atau transfer, struk bisa dibagikan, paket rombongan, pemancingan, poin loyalti member, rekap penjualan harian, menu terlaris, serta edit menu dan harga. Data tersimpan di perangkat.">
@@ -146,6 +147,11 @@ nav button{flex:none;text-align:left;color:var(--fg);padding:16px 20px;font-size
 #caw .pop,#nw .pop{width:min(520px,94%)!important;max-width:none!important;max-height:96%!important;overflow:auto}
 #pad button,#pad2 button{height:min(76px,10vh)!important;min-height:48px;font-size:30px!important}
 #caa{text-align:left!important}#pad,#pad2{gap:10px}#caa,#nv{font-size:32px!important}
+#pad,#pad2{gap:4px!important}
+#pad button,#pad2 button,#caa,#nv{font-family:'Lilita One',sans-serif!important;font-weight:400!important}
+#pad button,#pad2 button{background:transparent!important;border:0!important;box-shadow:none!important}
+#pad button:active,#pad2 button:active{background:rgba(0,172,193,.18)!important}
+#caa,#nv{background:transparent!important;border:0!important;border-bottom:2px solid #00acc1!important;border-radius:0!important}
 @keyframes ambang{50%{transform:translateY(-6px)}}@media(prefers-reduced-motion:reduce){#hm img{animation:none}}
 #opw .sp{width:min(640px,96%)!important;max-height:92%!important;padding:12px}
 #op h3{font-size:18px;margin:0 0 6px}
@@ -183,7 +189,7 @@ document.getElementById("gb").onclick=function(){var b=document.getElementById("
 <div class="oh"><button id="ocl" aria-label="Kembali">‹</button>Pesanan</div>
 <div class="cu"><input id="nama" placeholder="Nama pelanggan"><button class="s" id="wt" aria-label="No. WhatsApp / member" title="No. WhatsApp / member"><svg viewBox="0 0 100 100" width="28" height="28" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="#adb5bd"/><g fill="#fff"><circle cx="50" cy="35" r="15.5"/><path d="M22 71c0-12 13-17 28-17s28 5 28 17c0 4-2 5-6 5H28c-4 0-6-1-6-5z"/></g></svg></button><input id="meja" placeholder="Meja" inputmode="text" maxlength="12" autocapitalize="characters" autocomplete="off"></div>
 <small id="mh" style="display:none"></small>
-<div class="tp" style="padding-top:0"><div id="t1" style="display:none"><div id="wr1"><input id="wa" placeholder="No. WhatsApp (opsional)" inputmode="none" readonly><button class="s" id="dm" type="button">👥 Daftar Member</button></div><div id="mb" class="mb"></div></div></div>
+<div class="tp" style="padding-top:0"><div id="t1" style="display:none"><div id="wr1"><input id="wa" placeholder="No. WhatsApp (opsional)" inputmode="none" readonly><button class="s" id="dm" type="button">👥 List Member</button></div><div id="mb" class="mb"></div></div></div>
 
 <div class="ocart" id="cartl"></div>
 <div class="of"><div class="ptr"><span>TOTAL</span><span id="ptot">Rp0</span></div><div class="row"><button id="hs">SIMPAN</button><button id="by">BAYAR</button></div></div>
@@ -323,7 +329,7 @@ function openPick(){
  $("pcx").onclick=tutupPilih;
  var w=$("sh");w.classList.remove("bayar");w.classList.add("pilih","on");geserPilih(true)}
 function geserPilih(buka,selesai){var p=$("sp");if(!p.animate){if(selesai)selesai();return}
- var kecil={translate:Math.round(innerWidth*.4)+"px 0px",scale:"0.15",opacity:0},penuh={translate:"0px 0px",scale:"1",opacity:1},a=p.animate(buka?[kecil,penuh]:[penuh,kecil],{duration:buka?320:220,easing:"cubic-bezier(.2,.8,.2,1)"});if(selesai)a.onfinish=selesai}
+ var kecil={translate:Math.round(innerWidth*.45)+"px "+Math.round(-innerHeight*.45)+"px",scale:"0.1",opacity:0},penuh={translate:"0px 0px",scale:"1",opacity:1},a=p.animate(buka?[kecil,penuh]:[penuh,kecil],{duration:buka?320:220,easing:"cubic-bezier(.2,.8,.2,1)"});if(selesai)a.onfinish=selesai}
 function tutupPilih(){geserPilih(false,function(){$("sh").classList.remove("on","pilih")})}
 $("mb").onclick=function(e){var b=e.target.closest("button");if(!b)return;if(b.dataset.sg)pickM(b.dataset.sg);else if(b.dataset.pk)openPick()};
 $("nama").oninput=rmb;
@@ -677,6 +683,8 @@ $("pad2").onclick=function(e){var b=e.target.closest("button");if(!b)return;var 
 $("nk").onclick=function(){if(nmode=="harga"&&$("qprice")){$("qprice").value=$("nv").value||0;qtu()}$("nw").classList.remove("on")};
 var waAwal="";
 $("nc").onclick=function(){if(nmode=="wa"){$("wa").value=waAwal;usePts=false;rmb()}$("nw").classList.remove("on")};
+$("nv").onclick=function(){if(nmode=="wa")$("nk").onclick()};
+$("nw").addEventListener("click",function(e){if(nmode!="wa"||e.target!==$("nw"))return;var r=$("wa").getBoundingClientRect();if(e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom)$("nk").onclick()});
 $("wa").onclick=function(){waAwal=this.value;bukaNum("wa")};
 $("qp").addEventListener("click",function(e){if(e.target.id=="qprice")bukaNum("harga")});
 function kbFit(){var v=window.visualViewport;if(!v)return;[].forEach.call(document.querySelectorAll(".sheet"),function(q){q.style.bottom="auto";q.style.top=v.offsetTop+"px";q.style.height=v.height+"px"})}
