@@ -388,10 +388,13 @@ function fb(){try{if(navigator.vibrate)navigator.vibrate([150,80,150])}catch(e){
    g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.3,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.22);
    o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+.25)})}catch(e){}}
 function kodeAlat(){var k="";try{k=localStorage.getItem("sk_kode");if(!k){k="ABCDEFGHJKLMNPQRSTUVWXYZ".charAt(Math.floor(Math.random()*24));localStorage.setItem("sk_kode",k)}}catch(e){}return k||"X"}
+var actx=null;
+function bunyi(){try{actx=actx||new(window.AudioContext||window.webkitAudioContext)();if(actx.state=="suspended")actx.resume();
+ [[988,0,.12],[1319,.12,.45]].forEach(function(n){var o=actx.createOscillator(),g=actx.createGain(),t=actx.currentTime+n[1];o.type="triangle";o.frequency.value=n[0];g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.6,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+n[2]);o.connect(g);g.connect(actx.destination);o.start(t);o.stop(t+n[2])})}catch(e){}}
 function done(){var sb=tot(),r=rd(),t=sb-r.d;
  if(method=="Tunai"&&cash<t){errm="Uang diterima kurang dari total.";return rc()}
  var d=today(),kd=kodeAlat(),n=sales.reduce(function(a,x){var y=String(x.no).split("-");return x.d==d&&y[1]==kd?Math.max(a,+y[0]):a},0)+1,s={id:Date.now(),no:n+"-"+kd,d:d,t:new Date().toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"}),mode:mode,meja:$("meja").value.trim()||"-",nama:$("nama").value.trim(),wa:$("wa").value.trim(),items:Object.keys(cart).map(function(k){return cart[k]}),total:t,sub:sb,disc:r.d,method:method,cash:method=="Tunai"?cash:t,change:method=="Tunai"?cash-t:0};
- if(navigator.vibrate)navigator.vibrate([120,60,120]);
+ if(navigator.vibrate)navigator.vibrate([120,60,120]);bunyi();
  if(revOf){if(revOf.id)voidSale(revOf.id,revOf.why);s.rv=revOf.d+" #"+revOf.no;revOf=null}
  sales.push(s);lo(s,r);usePts=false;sv("sk_sales",sales);if(curOpen!=null){openOrders=openOrders.filter(function(o){return o.id!=curOpen});sv("sk_open",openOrders);curOpen=null;ro()}cart={};$("meja").value="";$("nama").value="";$("wa").value="";rmb();$("ord").classList.remove("show");rl();bar();fb();show(s)}
 function row(a,b,W,T){var o=[],m=W-b.length-1;while(a.length>m){var k=a.lastIndexOf(" ",m);if(k<4)k=m;o.push(a.slice(0,k));a="  "+a.slice(k).trim()}o.push(T?a+"\t"+b:a+" ".repeat(Math.max(1,W-a.length-b.length))+b);return o}
