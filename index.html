@@ -198,6 +198,22 @@ nav button{flex:none;text-align:left;color:var(--fg);padding:16px 20px;font-size
 @media(min-width:700px){#qw.geser .pop{left:calc(50% - 156px)}#nw.sisi .pop{left:calc(50% + 176px);width:300px!important}}
 @media(max-width:699px){#qw.geser .pop{top:8px;transform:translateX(-50%);max-height:44%}#nw.sisi .pop{top:auto;bottom:8px;transform:translateX(-50%);max-height:54%!important}#nw.sisi #pad2 button{height:6vh!important;min-height:34px!important}}
 </style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap">
+<style>
+body #pad,body #pad2{gap:0!important;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:color-mix(in srgb,var(--card) 55%,transparent)}
+body #pad button,body #pad2 button,body #nw.wa #pad2 button,body #caa,body #nv,body #nw.wa #nv{font-family:'Google Sans','Product Sans',Inter,Arial,sans-serif!important;font-weight:500!important;letter-spacing:.01em}
+body #pad button,body #pad2 button{border:0!important;border-right:1px solid var(--line)!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;margin:0!important}
+body #pad button:nth-child(3n),body #pad2 button:nth-child(3n){border-right:0!important}
+body #pad button:nth-child(n+10),body #pad2 button:nth-child(n+10){border-bottom:0!important}
+body #caw .pop{width:min(440px,90%)!important}
+body #caw #pad button{height:min(64px,8.5vh)!important;min-height:42px!important;font-size:26px!important}
+@media(max-width:600px){body #caw .pop{width:min(280px,82%)!important}body #caw #pad button{height:min(42px,6.4vh)!important;min-height:34px!important;font-size:20px!important}}
+.qbox{position:relative;flex:1;min-width:0;display:flex}
+.qbox #q{width:100%;padding-right:44px!important}
+#q::-webkit-search-cancel-button{display:none}
+#qc{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:36px;height:36px;margin:0;padding:0;border:0;background:transparent;color:var(--muted);font-size:24px;line-height:1;display:none}
+nav .dh{cursor:pointer}
+</style>
 </head>
 <body>
 <div id="gate"><div><h2>Kasir RM Surya Kencana</h2><p>Masuk untuk membuka aplikasi.</p><button id="gb">Masuk dengan Google</button><p id="gm" role="alert"></p></div></div>
@@ -372,11 +388,13 @@ function setMode(m){m="dine";mode=m;$("meja").style.display=m=="dine"?"block":"n
 function rcats(){$("cats").innerHTML='<button class="'+(cat==-1?"on":"s")+'" data-i="-1">Semua Produk</button>'+menu.map(function(c,i){return'<button class="'+(i==cat?"on":"s")+'" data-i="'+i+'">'+esc(c[0])+'</button>'}).join("")}
 $("cats").onclick=function(e){var b=e.target.closest("button");if(b){tek();cat=+b.dataset.i;$("q").value="";rl();rcats()}};
 $("q").oninput=rl;
+(function(){var q=$("q"),w=document.createElement("span"),x=document.createElement("button");w.className="qbox";q.parentNode.insertBefore(w,q);w.appendChild(q);x.type="button";x.id="qc";x.textContent="×";x.setAttribute("aria-label","Hapus pencarian");w.appendChild(x);x.onclick=function(){q.value="";rl()}})();
+document.querySelector("nav .dh").onclick=function(){document.querySelector('nav button[data-v="0"]').click()};
 var SATUAN=["","Kg","Porsi","Potong","Ekor","Pcs","Paket"];
 function sat(it,k){if(it.length>3)return it[3];return/^paket/i.test(k)?"Paket":/per kg/i.test(k)?"Kg":/per ekor/i.test(k)?"Ekor":/per potong/i.test(k)?"Potong":/per porsi|tusuk/i.test(k)?"Porsi":""}
 function qu(i){return i.q+(i.u?" "+i.u:"")}
 function hs(it,k){var u=sat(it,k);return rp(it[1])+(u?'<small>/ '+esc(u)+'</small>':'')}
-function rl(){var v=$("q").value.trim().toLowerCase(),h="";
+function rl(){if($("qc"))$("qc").style.display=$("q").value?"block":"none";var v=$("q").value.trim().toLowerCase(),h="";
  if(!v&&cat==-1){var f="";menu.forEach(function(c,ci){c[1].forEach(function(it,ii){if(!it[2])return;var q=cart[ci+"|"+it[0]];f+='<div class="it" data-c="'+ci+'" data-i="'+ii+'"><div>'+esc(it[0])+(q?'<span class="badge">'+q.q+'</span>':'')+'</div><b>'+rp(it[1])+'</b></div>'})});if(f)h='<div class="gh">⭐ Favorit</div>'+f}
  menu.forEach(function(c,ci){if(!v&&cat!=-1&&ci!=cat)return;var hd=!v&&cat==-1;c[1].forEach(function(it,ii){
   if(v&&it[0].toLowerCase().indexOf(v)<0)return;if(hd){h+='<div class="gh">'+esc(c[0])+'</div>';hd=false}var k=ci+"|"+it[0],q=cart[k]?cart[k].q:0;
