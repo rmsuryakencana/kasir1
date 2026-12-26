@@ -849,6 +849,21 @@ K.addEventListener("click",function(e){e.stopPropagation();var b=e.target.closes
  el.value=v;el.setSelectionRange(i,i);el.dispatchEvent(new Event("input",{bubbles:true}));gambar()});
 })();
 </script>
+<style>
+body button.kaca{position:relative;border-radius:999px!important;border:1px solid rgba(255,255,255,.55)!important;
+background-image:linear-gradient(180deg,rgba(255,255,255,.48),rgba(255,255,255,.14) 48%,rgba(255,255,255,.02) 52%,rgba(255,255,255,.2))!important;
+-webkit-backdrop-filter:blur(14px) saturate(180%);backdrop-filter:blur(14px) saturate(180%);
+box-shadow:inset 0 1px 1px rgba(255,255,255,.85),inset 0 -2px 4px rgba(255,255,255,.3),inset 0 0 0 .5px rgba(0,0,0,.08),0 6px 18px rgba(0,0,0,.2)!important;
+opacity:.93;transition:transform .15s,filter .15s}
+body button.kaca:active{transform:scale(.96);filter:brightness(1.12)}
+body button.kaca:disabled{opacity:.45}
+</style>
+<script>
+(function(){
+function tandai(){[].forEach.call(document.getElementsByTagName("button"),function(b){var k=/^[^a-z]*(bayar|simpan|tutup)\b/i.test(b.textContent);if(b.classList.contains("kaca")!=k)b.classList.toggle("kaca",k)})}
+new MutationObserver(tandai).observe(document.body,{childList:true,subtree:true,characterData:true});tandai();
+})();
+</script>
 <script type="module">
 const CFG={apiKey:"AIzaSyB9VYIMC-yPpcFoIcfz3ZYGAzcbv8TwSWk",authDomain:"kasir-rm-sk-001.firebaseapp.com",projectId:"kasir-rm-sk-001",storageBucket:"kasir-rm-sk-001.firebasestorage.app",messagingSenderId:"938224246280",appId:"1:938224246280:web:b36c04a787322280f8fbbd"};
 const VERS=["12.19.0","10.14.1"],W=window,$=id=>document.getElementById(id),LS=localStorage;
