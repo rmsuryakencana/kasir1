@@ -68,7 +68,7 @@ nav button{flex:none;text-align:left;color:var(--fg);padding:16px 20px;font-size
 .cc,.mc,.ord{min-height:0}
 .cc{flex:none;background:var(--card);border-bottom:1px solid var(--line)}
 #cats{display:flex;gap:6px;overflow-x:auto;padding:8px 10px;scrollbar-width:none}
-#cats button{flex:none;border-radius:20px;padding:7px 13px;font-size:14px}
+#cats button{flex:none;border-radius:22px;padding:9px 16px;font-size:16px}
 #cats button.s{background:var(--bg);color:var(--fg);border:1px solid var(--line)}
 .mc{flex:1;overflow-y:auto;padding-bottom:90px}
 .sr{position:sticky;top:0;z-index:2;background:var(--bg);padding:8px 10px}
@@ -101,7 +101,7 @@ nav button{flex:none;text-align:left;color:var(--fg);padding:16px 20px;font-size
 #v0.on{display:grid;grid-template-columns:190px 1fr 340px;grid-template-rows:minmax(0,1fr)}
 .cc{border-bottom:0;border-right:1px solid var(--line);overflow-y:auto}
 #cats{flex-direction:column;gap:0;padding:0;overflow:visible}
-#cats button{border-radius:0;text-align:left;padding:8px 14px;font-size:14px;line-height:1.2}
+#cats button{border-radius:0;text-align:left;padding:11px 14px;font-size:16px;line-height:1.2}
 #cats button.s{background:var(--card);border:0}
 .mc{padding-bottom:0}
 .ord,.ord.show{display:flex;position:static;border-left:1px solid var(--line);padding-top:0}
@@ -109,7 +109,7 @@ nav button{flex:none;text-align:left;color:var(--fg);padding:16px 20px;font-size
 #gate{position:fixed;inset:0;z-index:99999;background:#00acc1;display:flex;align-items:center;justify-content:center;padding:24px}.ok #gate{display:none}#gate div{background:#fff;color:#222;border-radius:16px;padding:28px;max-width:320px;text-align:center}#gate button{background:#00acc1;color:#fff;border:0;border-radius:10px;padding:12px 18px;font-weight:700;font-size:15px}#gm{color:#c92a2a;font-size:13px}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
-<style>#gc{overflow-x:auto}#gc svg{display:block}#gm{margin:0 0 8px}
+<style>#gc{overflow-x:auto}#gc svg{display:block}#gseg{margin:0 0 8px}
 .cu{display:flex;gap:8px;padding:10px 12px 8px}.cu input{padding:8px 10px}#nama{flex:2;min-width:0}#meja{flex:1;min-width:0}
 .seg button{padding:8px}.cr .cm b{font-size:16px}.cp{font-size:18px;color:var(--red)}.bh{background:var(--hdr)!important;color:#fff!important;border:0!important}
 .ov{cursor:pointer;flex:1;min-width:0}.ov u{text-decoration:underline dotted;text-underline-offset:3px}
@@ -236,7 +236,7 @@ document.getElementById("gb").onclick=function(){var b=document.getElementById("
 </div>
 
 <div class="view" id="v1">
-<div class="card"><h3>Grafik total penjualan</h3><div class="seg" id="gm"><button class="on" data-g="d">HARIAN</button><button class="s" data-g="w">MINGGUAN</button><button class="s" data-g="m">BULANAN</button></div><div class="mb" id="gs"></div><div id="gc"></div></div>
+<div class="card"><h3>Grafik total penjualan</h3><div class="seg" id="gseg"><button class="on" data-g="d">HARIAN</button><button class="s" data-g="w">MINGGUAN</button><button class="s" data-g="m">BULANAN</button></div><div class="mb" id="gs"></div><div id="gc"></div></div>
 <input type="date" id="dt">
 <div id="rek"></div>
 </div>
@@ -606,7 +606,7 @@ function gr(){var N=gmode=="d"?14:gmode=="w"?8:12,k=[],lb=[],now=new Date(),i,d,
  g+='<line x1="0" x2="'+W+'" y1="'+(pt+bh)+'" y2="'+(pt+bh)+'" style="stroke:var(--line)"/></svg>';
  $("gs").innerHTML=(gmode=="d"?"14 hari terakhir":gmode=="w"?"8 minggu terakhir (mulai Senin)":"12 bulan terakhir")+": <b>"+rp(T)+"</b> · "+n+" transaksi";
  $("gc").innerHTML=g;$("gc").scrollLeft=$("gc").scrollWidth}
-$("gm").onclick=function(e){var b=e.target.closest("button");if(!b)return;gmode=b.dataset.g;[].forEach.call($("gm").children,function(x){x.className=x===b?"on":"s"});gr()};
+$("gseg").onclick=function(e){var b=e.target.closest("button");if(!b)return;gmode=b.dataset.g;[].forEach.call($("gseg").children,function(x){x.className=x===b?"on":"s"});gr()};
 function xlx(){var m=$("xm");
  if(typeof XLSX=="undefined"){m.innerHTML='<span style="color:#c92a2a">Pustaka Excel belum termuat. Periksa koneksi lalu muat ulang halaman.</span>';return}
  if(!sales.length){m.textContent="Belum ada transaksi untuk diekspor.";return}
@@ -782,10 +782,10 @@ var salesSiap=muatJual().then(function(){hitungSemua();sv("sk_cust",cust);rmb();
 #kbd .mbr span{font:13px Inter,Arial,sans-serif;color:var(--muted)}
 input[data-kb]:focus,textarea[data-kb]:focus{outline:2px solid var(--hdr)}
 #kbd div{display:flex;gap:5px;max-width:900px;margin:0 auto 5px;justify-content:center}
-#kbd button{flex:1;min-width:0;height:min(52px,8vh);margin:0;padding:0;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--fg);font:500 21px Inter,Arial,sans-serif;touch-action:manipulation}
+#kbd button{flex:1;min-width:0;height:min(60px,9vh);margin:0;padding:0;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--fg);font:500 24px Inter,Arial,sans-serif;touch-action:manipulation}
 #kbd button:active{background:var(--line)}
-#kbd .l{flex:1.6;font-size:17px;font-weight:600}#kbd .sp2x{flex:4.5;font-size:16px}
-#kbd .ok{flex:2;background:var(--hdr);color:#fff;font-size:17px;font-weight:600}
+#kbd .l{flex:1.6;font-size:19px;font-weight:600}#kbd .sp2x{flex:4.5;font-size:18px}
+#kbd .ok{flex:2;background:var(--hdr);color:#fff;font-size:19px;font-weight:600}
 </style>
 <div id="kbd" aria-label="Keyboard"></div>
 <script>
